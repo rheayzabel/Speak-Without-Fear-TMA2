@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Speak Without Fear: an awareness campaign promoting safer, more inclusive digital spaces.">
+  <title>Speak Without Fear | Digital Awareness Campaign</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --purple: #7046a5;
+      --deep: #291b3b;
+      --lavender: #eee7f6;
+      --ink: #29252f;
+      --muted: #6f6878;
+      --paper: #fbf9fd;
+      --white: #fff;
+      --line: #e8e1ee;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; }
+    .site-header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(251,249,253,.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      max-width: 1120px; margin: auto; padding: 15px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .brand {
+      font: 800 1rem "Manrope", sans-serif;
+      letter-spacing: .06em; color: var(--deep); text-decoration: none;
+    }
+    .brand span { color: var(--purple); }
+    .nav-links { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+    .nav-links a {
+      font-size: .88rem; font-weight: 700; text-decoration: none; color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--purple); }
+    .hero {
+      background:
+        radial-gradient(circle at 82% 25%, rgba(255,255,255,.16) 0 10%, transparent 10.5%),
+        radial-gradient(circle at 90% 75%, rgba(255,255,255,.10) 0 16%, transparent 16.5%),
+        linear-gradient(125deg, #291b3b, #684398 70%, #8b68b6);
+      color: var(--white); overflow: hidden;
+    }
+    .hero-inner {
+      max-width: 1120px; margin: auto; padding: 100px 24px 105px;
+      display: grid; grid-template-columns: 1.3fr .7fr; gap: 55px; align-items: center;
+    }
+    .eyebrow {
+      text-transform: uppercase; letter-spacing: .18em; font-size: .76rem;
+      font-weight: 700; color: #e2d2f4;
+    }
+    h1, h2, h3 { font-family: "Manrope", sans-serif; line-height: 1.15; }
+    h1 { font-size: clamp(3rem, 7vw, 5.6rem); margin: 18px 0; letter-spacing: -.055em; }
+    h1 span { color: #d9c3f1; }
+    .hero p { max-width: 590px; color: #f0eaf7; font-size: 1.12rem; }
+    .button {
+      display: inline-block; margin-top: 22px; padding: 13px 21px;
+      border-radius: 999px; background: var(--white); color: var(--deep);
+      text-decoration: none; font-weight: 800; transition: transform .2s, background .2s;
+    }
+    .button:hover { transform: translateY(-2px); background: #eee7f6; }
+    .hero-art {
+      min-height: 310px; display: grid; place-items: center; position: relative;
+    }
+    .speech {
+      width: min(100%, 330px); padding: 35px 28px; border: 1px solid rgba(255,255,255,.35);
+      border-radius: 28px; background: rgba(255,255,255,.12);
+      box-shadow: 0 25px 70px rgba(20,10,35,.2); transform: rotate(3deg);
+    }
+    .speech .quote { font: 800 2rem/1.25 "Manrope", sans-serif; }
+    .speech small { display: block; margin-top: 22px; color: #e2d2f4; letter-spacing: .12em; }
+    main section { padding: 82px 24px; }
+    .wrap { max-width: 1040px; margin: auto; }
+    .section-kicker {
+      color: var(--purple); font-size: .76rem; text-transform: uppercase;
+      letter-spacing: .16em; font-weight: 800;
+    }
+    h2 { font-size: clamp(2rem, 4vw, 3rem); color: var(--deep); margin: 10px 0 18px; letter-spacing: -.035em; }
+    .lead { max-width: 720px; color: var(--muted); font-size: 1.06rem; }
+    .cards {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 34px;
+    }
+    .card {
+      padding: 25px; border: 1px solid var(--line); border-radius: 18px;
+      background: var(--white); box-shadow: 0 10px 30px rgba(43,25,60,.04);
+    }
+    .icon {
+      width: 45px; height: 45px; display: grid; place-items: center;
+      background: var(--lavender); border-radius: 14px; color: var(--purple);
+      font-size: 1.25rem; font-weight: 800;
+    }
+    .card h3 { color: var(--deep); font-size: 1.12rem; margin: 18px 0 8px; }
+    .card p { color: var(--muted); margin: 0; font-size: .95rem; }
+    .split {
+      background: var(--lavender);
+    }
+    .split-grid {
+      display: grid; grid-template-columns: .8fr 1.2fr; gap: 55px; align-items: center;
+    }
+    .quote-panel {
+      background: var(--deep); color: var(--white); padding: 34px;
+      border-radius: 22px; font: 700 1.45rem/1.45 "Manrope", sans-serif;
+    }
+    .quote-panel span { display: block; margin-top: 18px; font: 500 .82rem "DM Sans", sans-serif; color: #d9c3f1; }
+    .action-list { list-style: none; padding: 0; margin: 26px 0 0; }
+    .action-list li { display: flex; gap: 13px; margin: 15px 0; color: var(--muted); }
+    .check {
+      flex: 0 0 26px; height: 26px; display: grid; place-items: center;
+      border-radius: 50%; color: var(--white); background: var(--purple); font-size: .8rem;
+    }
+    .videos { background: var(--white); }
+    .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 32px; }
+    .video-card { border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: var(--paper); }
+    .video-card iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; display: block; }
+    .video-copy { padding: 19px 21px 22px; }
+    .video-copy h3 { font-size: 1.05rem; color: var(--deep); margin: 0 0 7px; }
+    .video-copy p { color: var(--muted); font-size: .9rem; margin: 0; }
+    .closing {
+      text-align: center; color: var(--white);
+      background: linear-gradient(125deg, #291b3b, #684398);
+    }
+    .closing h2 { color: var(--white); font-size: clamp(2.5rem, 6vw, 4.4rem); }
+    .closing p { color: #e8def2; max-width: 650px; margin: 0 auto; }
+    .hashtag { color: #dfc9f5; font-weight: 800; margin-top: 20px; }
+    .references { background: var(--paper); }
+    .references ol { padding-left: 22px; color: var(--muted); }
+    .references li { padding: 7px 0; overflow-wrap: anywhere; }
+    .references a { color: var(--purple); }
+    footer {
+      background: #20152e; color: #c9bfd3; padding: 24px;
+      text-align: center; font-size: .85rem;
+    }
+    footer strong { color: var(--white); }
+    @media (max-width: 760px) {
+      .nav { align-items: flex-start; flex-direction: column; }
+      .nav-links { gap: 12px 17px; }
+      .hero-inner, .split-grid { grid-template-columns: 1fr; }
+      .hero-inner { padding-top: 72px; padding-bottom: 75px; gap: 25px; }
+      .hero-art { min-height: 220px; }
+      .speech { max-width: 300px; }
+      main section { padding: 62px 20px; }
+      .cards { grid-template-columns: 1fr; }
+      .video-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#home">SPEAK <span>WITHOUT FEAR</span></a>
+      <div class="nav-links">
+        <a href="#issue">The Issue</a>
+        <a href="#impact">Why It Matters</a>
+        <a href="#actions">Take Action</a>
+        <a href="#watch">Watch</a>
+        <a href="#references">References</a>
+      </div>
+    </nav>
+  </header>
+
+  <header class="hero" id="home">
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow">A digital awareness campaign</div>
+        <h1>Your voice matters.<br><span>Your safety matters.</span></h1>
+        <p>The internet should be a place where everyone can express ideas, share experiences, and participate without being targeted because of their gender.</p>
+        <a class="button" href="#issue">Learn about the issue ↓</a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="speech">
+          <div class="quote">“A safer digital space starts with the way we treat each other.”</div>
+          <small>RESPECT • SUPPORT • SPEAK UP</small>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="issue">
+      <div class="wrap">
+        <div class="section-kicker">01 / Understand the issue</div>
+        <h2>Gender-based harm can happen online, too.</h2>
+        <p class="lead">Digital spaces can connect people, but they can also reproduce discrimination and unequal expectations. Harmful behavior should not be dismissed as ordinary internet culture.</p>
+        <div class="cards">
+          <article class="card">
+            <div class="icon" aria-hidden="true">01</div>
+            <h3>Cyber-trolling</h3>
+            <p>Targeted comments, insults, and intimidation can discourage people from sharing their views or joining online conversations.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">02</div>
+            <h3>Body shaming</h3>
+            <p>Comments about someone's appearance can reinforce narrow beauty standards and make online spaces feel less welcoming.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">03</div>
+            <h3>Gender bias in technology</h3>
+            <p>Digital tools and AI systems can reflect existing social biases, making fairness and inclusivity important in their design.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="split" id="impact">
+      <div class="wrap split-grid">
+        <div class="quote-panel">
+          “Being told to stay silent does not solve online abuse.”
+          <span>Speak Without Fear campaign message</span>
+        </div>
+        <div>
+          <div class="section-kicker">02 / Why it matters</div>
+          <h2>Behind every screen is a real person.</h2>
+          <p class="lead">Online harassment can affect how comfortable people feel expressing themselves and participating in digital communities. Lumsden and Morgan (2017) discuss cyber-trolling as a form of gendered symbolic violence that can silence women in online spaces.</p>
+          <p class="lead">The digital world is part of everyday life. Respect and safety online matter just as they do offline.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="actions">
+      <div class="wrap">
+        <div class="section-kicker">03 / Make a difference</div>
+        <h2>Small actions can help build safer spaces.</h2>
+        <p class="lead">Everyone has a role in shaping online communities. Start with the way you post, respond, and support others.</p>
+        <ul class="action-list">
+          <li><span class="check">✓</span><span><strong>Think before posting.</strong> Consider how your words may affect another person.</span></li>
+          <li><span class="check">✓</span><span><strong>Do not encourage abuse.</strong> Avoid sharing, liking, or amplifying harmful comments.</span></li>
+          <li><span class="check">✓</span><span><strong>Support people who experience harassment.</strong> Listen and offer support instead of blaming or silencing them.</span></li>
+          <li><span class="check">✓</span><span><strong>Use reporting tools.</strong> Report abusive content through the platform's available safety features.</span></li>
+          <li><span class="check">✓</span><span><strong>Promote respectful conversations.</strong> Challenge discriminatory ideas without targeting or humiliating others.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="videos" id="watch">
+      <div class="wrap">
+        <div class="section-kicker">04 / Explore further</div>
+        <h2>Watch, reflect, and learn.</h2>
+        <p class="lead">These talks connect the campaign's message to wider discussions about digital beauty standards and gender equality in technology.</p>
+        <div class="video-grid">
+          <article class="video-card">
+            <iframe src="https://www.youtube-nocookie.com/embed/Cr6kzbIwxdU" title="TED Talk about digital culture and beauty standards" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <div class="video-copy">
+              <h3>Digital culture and beauty standards</h3>
+              <p>Consider how filters and online culture can shape expectations about faces and bodies.</p>
+            </div>
+          </article>
+          <article class="video-card">
+            <iframe src="https://www.youtube-nocookie.com/embed/MmYXrG_tvQw?start=245" title="TEDx talk about feminist AI and gender equality" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            <div class="video-copy">
+              <h3>Feminist AI and gender equality</h3>
+              <p>Reflect on how technology can reproduce bias and how inclusive approaches can help address it.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="wrap">
+        <div class="section-kicker">The message</div>
+        <h2>Speak up.<br>Stand together.</h2>
+        <p>A more inclusive digital community begins when we refuse to normalize harassment and choose respect, support, and accountability instead.</p>
+        <div class="hashtag">#SpeakWithoutFear</div>
+      </div>
+    </section>
+
+    <section class="references" id="references">
+      <div class="wrap">
+        <div class="section-kicker">Learn more</div>
+        <h2>References</h2>
+        <ol>
+          <li>Lumsden, K., &amp; Morgan, H. M. (2017). Media framing of trolling and online abuse: Silencing strategies, symbolic violence and victim blaming. <em>Feminist Media Studies, 18</em>(2).</li>
+          <li><a href="https://www.youtube.com/watch?v=Cr6kzbIwxdU" target="_blank" rel="noopener noreferrer">TED video: Digital culture and beauty standards</a>.</li>
+          <li><a href="https://www.youtube.com/watch?v=MmYXrG_tvQw&amp;t=245s" target="_blank" rel="noopener noreferrer">TEDx Talks video: Feminist AI and gender equality</a>.</li>
+        </ol>
+        <p class="lead">The video entries are linked directly because their full creator and publication details should be confirmed from the YouTube pages before using them in a formal APA 7 reference list.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>SPEAK WITHOUT FEAR</strong> · A student awareness project promoting respectful and inclusive digital spaces.
+  </footer>
+</body>
+</html>
