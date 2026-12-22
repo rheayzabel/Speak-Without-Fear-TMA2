@@ -1,304 +1,1024 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Speak Without Fear: an awareness campaign promoting safer, more inclusive digital spaces.">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Speak Without Fear: an awareness campaign promoting safer, more inclusive digital spaces." />
   <title>Speak Without Fear | Digital Awareness Campaign</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --purple: #7046a5;
+      --purple-soft: #9672c4;
       --deep: #291b3b;
       --lavender: #eee7f6;
+      --lavender-grid: #e3d8f1;
+      --cream: #faf7fd;
       --ink: #29252f;
-      --muted: #6f6878;
-      --paper: #fbf9fd;
-      --white: #fff;
-      --line: #e8e1ee;
+      --muted: #5c5468;
+      --white: #ffffff;
+      --line: #d9cce9;
     }
+
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
-      color: var(--ink);
-      background: var(--paper);
       font-family: "DM Sans", sans-serif;
+      color: var(--ink);
+      background: var(--cream);
       line-height: 1.65;
+      overflow-x: hidden;
     }
-    a { color: inherit; }
+
+    h1, h2, h3, .brand, .top-banner, .cta-btn, .nav-links a, .quiz-next {
+      font-family: "Fredoka", sans-serif;
+    }
+
+    /* Scrolling Fun Top Banner */
+    .top-banner {
+      background: var(--deep);
+      color: var(--white);
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 8px 0;
+      letter-spacing: 0.04em;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .marquee {
+      display: inline-block;
+      animation: marqueeScroll 28s linear infinite;
+    }
+    .marquee span { margin: 0 28px; }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Floating Pill Header */
     .site-header {
-      position: sticky; top: 0; z-index: 10;
-      background: rgba(251,249,253,.94);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 12px;
+      z-index: 30;
+      padding: 0 18px;
+      margin-top: 12px;
     }
     .nav {
-      max-width: 1120px; margin: auto; padding: 15px 24px;
-      display: flex; align-items: center; justify-content: space-between; gap: 20px;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 8px 12px 8px 16px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border: 2px solid var(--deep);
+      border-radius: 999px;
+      box-shadow: 0 6px 0 rgba(41, 27, 59, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
     }
     .brand {
-      font: 800 1rem "Manrope", sans-serif;
-      letter-spacing: .06em; color: var(--deep); text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--deep);
+      font-size: 1.2rem;
+      font-weight: 700;
     }
-    .brand span { color: var(--purple); }
-    .nav-links { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--purple);
+      border: 2px solid var(--deep);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+    .brand-text small {
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--purple);
+      margin-top: 2px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
     .nav-links a {
-      font-size: .88rem; font-weight: 700; text-decoration: none; color: var(--muted);
+      text-decoration: none;
+      color: var(--deep);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 999px;
+      transition: background 0.18s, color 0.18s, transform 0.15s;
     }
-    .nav-links a:hover { color: var(--purple); }
-    .hero {
-      background:
-        radial-gradient(circle at 82% 25%, rgba(255,255,255,.16) 0 10%, transparent 10.5%),
-        radial-gradient(circle at 90% 75%, rgba(255,255,255,.10) 0 16%, transparent 16.5%),
-        linear-gradient(125deg, #291b3b, #684398 70%, #8b68b6);
-      color: var(--white); overflow: hidden;
-    }
-    .hero-inner {
-      max-width: 1120px; margin: auto; padding: 100px 24px 105px;
-      display: grid; grid-template-columns: 1.3fr .7fr; gap: 55px; align-items: center;
-    }
-    .eyebrow {
-      text-transform: uppercase; letter-spacing: .18em; font-size: .76rem;
-      font-weight: 700; color: #e2d2f4;
-    }
-    h1, h2, h3 { font-family: "Manrope", sans-serif; line-height: 1.15; }
-    h1 { font-size: clamp(3rem, 7vw, 5.6rem); margin: 18px 0; letter-spacing: -.055em; }
-    h1 span { color: #d9c3f1; }
-    .hero p { max-width: 590px; color: #f0eaf7; font-size: 1.12rem; }
-    .button {
-      display: inline-block; margin-top: 22px; padding: 13px 21px;
-      border-radius: 999px; background: var(--white); color: var(--deep);
-      text-decoration: none; font-weight: 800; transition: transform .2s, background .2s;
-    }
-    .button:hover { transform: translateY(-2px); background: #eee7f6; }
-    .hero-art {
-      min-height: 310px; display: grid; place-items: center; position: relative;
-    }
-    .speech {
-      width: min(100%, 330px); padding: 35px 28px; border: 1px solid rgba(255,255,255,.35);
-      border-radius: 28px; background: rgba(255,255,255,.12);
-      box-shadow: 0 25px 70px rgba(20,10,35,.2); transform: rotate(3deg);
-    }
-    .speech .quote { font: 800 2rem/1.25 "Manrope", sans-serif; }
-    .speech small { display: block; margin-top: 22px; color: #e2d2f4; letter-spacing: .12em; }
-    main section { padding: 82px 24px; }
-    .wrap { max-width: 1040px; margin: auto; }
-    .section-kicker {
-      color: var(--purple); font-size: .76rem; text-transform: uppercase;
-      letter-spacing: .16em; font-weight: 800;
-    }
-    h2 { font-size: clamp(2rem, 4vw, 3rem); color: var(--deep); margin: 10px 0 18px; letter-spacing: -.035em; }
-    .lead { max-width: 720px; color: var(--muted); font-size: 1.06rem; }
-    .cards {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 34px;
-    }
-    .card {
-      padding: 25px; border: 1px solid var(--line); border-radius: 18px;
-      background: var(--white); box-shadow: 0 10px 30px rgba(43,25,60,.04);
-    }
-    .icon {
-      width: 45px; height: 45px; display: grid; place-items: center;
-      background: var(--lavender); border-radius: 14px; color: var(--purple);
-      font-size: 1.25rem; font-weight: 800;
-    }
-    .card h3 { color: var(--deep); font-size: 1.12rem; margin: 18px 0 8px; }
-    .card p { color: var(--muted); margin: 0; font-size: .95rem; }
-    .split {
+    .nav-links a:hover {
       background: var(--lavender);
+      color: var(--purple);
+      transform: translateY(-1px);
     }
-    .split-grid {
-      display: grid; grid-template-columns: .8fr 1.2fr; gap: 55px; align-items: center;
+    .nav-links a.nav-cta {
+      background: var(--purple);
+      color: var(--white);
+      border: 2px solid var(--deep);
+      margin-left: 4px;
     }
-    .quote-panel {
-      background: var(--deep); color: var(--white); padding: 34px;
-      border-radius: 22px; font: 700 1.45rem/1.45 "Manrope", sans-serif;
+    .nav-links a.nav-cta:hover {
+      background: var(--deep);
+      color: var(--white);
     }
-    .quote-panel span { display: block; margin-top: 18px; font: 500 .82rem "DM Sans", sans-serif; color: #d9c3f1; }
-    .action-list { list-style: none; padding: 0; margin: 26px 0 0; }
-    .action-list li { display: flex; gap: 13px; margin: 15px 0; color: var(--muted); }
-    .check {
-      flex: 0 0 26px; height: 26px; display: grid; place-items: center;
-      border-radius: 50%; color: var(--white); background: var(--purple); font-size: .8rem;
+
+    /* Hero Framed Card */
+    .hero-wrap {
+      max-width: 1160px;
+      margin: 26px auto 22px;
+      padding: 0 20px;
     }
-    .videos { background: var(--white); }
-    .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 32px; }
-    .video-card { border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: var(--paper); }
-    .video-card iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; display: block; }
-    .video-copy { padding: 19px 21px 22px; }
-    .video-copy h3 { font-size: 1.05rem; color: var(--deep); margin: 0 0 7px; }
-    .video-copy p { color: var(--muted); font-size: .9rem; margin: 0; }
-    .closing {
-      text-align: center; color: var(--white);
-      background: linear-gradient(125deg, #291b3b, #684398);
+    .hero-card {
+      position: relative;
+      border: 2.5px solid var(--deep);
+      border-radius: 26px;
+      overflow: hidden;
+      background-color: var(--lavender);
+      background-image:
+        linear-gradient(to right, rgba(112, 70, 165, 0.09) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(112, 70, 165, 0.09) 1px, transparent 1px);
+      background-size: 28px 28px;
+      padding: 46px 38px;
+      display: grid;
+      grid-template-columns: 1.02fr 0.98fr;
+      gap: 34px;
+      align-items: center;
+      box-shadow: 0 10px 0 rgba(41, 27, 59, 0.08);
     }
-    .closing h2 { color: var(--white); font-size: clamp(2.5rem, 6vw, 4.4rem); }
-    .closing p { color: #e8def2; max-width: 650px; margin: 0 auto; }
-    .hashtag { color: #dfc9f5; font-weight: 800; margin-top: 20px; }
-    .references { background: var(--paper); }
-    .references ol { padding-left: 22px; color: var(--muted); }
-    .references li { padding: 7px 0; overflow-wrap: anywhere; }
+    .sparkle {
+      position: absolute;
+      color: var(--purple);
+      opacity: 0.7;
+      pointer-events: none;
+      animation: twinkle 3.2s ease-in-out infinite;
+    }
+    .sparkle.s1 { top: 18px; right: 42%; font-size: 1.6rem; }
+    .sparkle.s2 { bottom: 20px; left: 46%; font-size: 1.3rem; animation-delay: 1.2s; }
+    @keyframes twinkle {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.22) rotate(12deg); }
+    }
+
+    .hero-card h1 {
+      font-size: clamp(2.3rem, 4.4vw, 3.4rem);
+      color: var(--deep);
+      margin: 0 0 14px;
+      line-height: 1.08;
+    }
+    .hero-card p {
+      color: var(--muted);
+      margin: 0 0 22px;
+      font-size: 1.02rem;
+      max-width: 500px;
+    }
+    .cta-btn {
+      display: inline-block;
+      background: var(--purple);
+      color: var(--white);
+      text-decoration: none;
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: 2px solid var(--deep);
+      box-shadow: 0 4px 0 var(--deep);
+      font-size: 0.96rem;
+      transition: transform 0.14s, box-shadow 0.14s;
+    }
+    .cta-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 7px 0 var(--deep);
+    }
+
+    .hero-collage {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .frame-shot {
+      background: var(--white);
+      border: 2px solid var(--deep);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 4px 4px 0 var(--deep);
+      transition: transform 0.2s;
+    }
+    .frame-shot:hover { transform: rotate(-1.5deg) scale(1.02); }
+    .frame-shot.tall {
+      grid-column: span 2;
+      aspect-ratio: 16 / 7.5;
+    }
+    .frame-shot:not(.tall) {
+      aspect-ratio: 4 / 3;
+    }
+    .frame-shot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Why It Matters Section */
+    .why-section {
+      padding: 54px 20px;
+      background: var(--white);
+      border-top: 2px solid var(--line);
+      border-bottom: 2px solid var(--line);
+    }
+    .wrap {
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+    .why-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .quote-box {
+      background: var(--deep);
+      color: var(--white);
+      border: 2.5px solid var(--deep);
+      border-radius: 22px;
+      padding: 32px;
+      box-shadow: 7px 7px 0 var(--lavender);
+      font-family: "Fredoka", sans-serif;
+      font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+      line-height: 1.35;
+    }
+    .quote-box small {
+      display: block;
+      margin-top: 14px;
+      font-family: "DM Sans", sans-serif;
+      font-size: 0.85rem;
+      color: #dfd2ee;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .kicker {
+      display: inline-block;
+      background: var(--lavender);
+      color: var(--purple);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .why-section h2, .section-heading-row h2 {
+      font-size: clamp(1.85rem, 3.6vw, 2.45rem);
+      color: var(--deep);
+      margin: 0 0 12px;
+    }
+    .why-section p {
+      color: var(--muted);
+      margin: 0 0 12px;
+      font-size: 1rem;
+    }
+
+    /* Banded Explore Section */
+    .band {
+      background: var(--lavender);
+      border-bottom: 2px solid var(--line);
+      padding: 52px 20px 60px;
+    }
+    .band-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .band-header h2 {
+      font-size: 1.9rem;
+      color: var(--deep);
+      margin: 0;
+    }
+    .band-header span {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .topic-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .topic-card {
+      background: var(--white);
+      border: 2px solid var(--deep);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      text-align: left;
+      padding: 0;
+      transition: transform 0.16s, box-shadow 0.16s;
+      box-shadow: 0 4px 0 rgba(41, 27, 59, 0.12);
+    }
+    .topic-card:hover, .topic-card.active {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 0 var(--purple);
+    }
+    .topic-thumb {
+      aspect-ratio: 16 / 10;
+      width: 100%;
+      overflow: hidden;
+      border-bottom: 2px solid var(--deep);
+    }
+    .topic-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .topic-body {
+      padding: 15px 16px 18px;
+    }
+    .topic-body h3 {
+      margin: 0 0 6px;
+      font-size: 1.12rem;
+      color: var(--deep);
+    }
+    .topic-body p {
+      margin: 0 0 10px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .cite-chip {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--purple);
+      background: var(--lavender);
+      padding: 3px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(112, 70, 165, 0.25);
+    }
+
+    /* Spotlight Drawer */
+    .spotlight {
+      margin-top: 24px;
+      background: var(--white);
+      border: 2px solid var(--deep);
+      border-radius: 22px;
+      padding: 26px;
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 26px;
+      align-items: center;
+      box-shadow: 6px 6px 0 rgba(41, 27, 59, 0.08);
+    }
+    .spotlight img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 2px solid var(--deep);
+      display: block;
+    }
+    .spotlight h3 {
+      margin: 8px 0 10px;
+      font-size: 1.5rem;
+      color: var(--deep);
+    }
+    .spotlight p {
+      margin: 0;
+      color: var(--ink);
+      font-size: 0.98rem;
+    }
+
+    /* What Can We Do? Section */
+    .section-pad {
+      padding: 60px 20px;
+    }
+    .section-heading-row {
+      margin-bottom: 24px;
+    }
+    .section-heading-row p {
+      color: var(--muted);
+      margin: 0;
+      max-width: 720px;
+    }
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--white);
+      border: 2px solid var(--deep);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: 6px 6px 0 var(--lavender);
+    }
+    .panel h3 {
+      margin: 0 0 8px;
+      color: var(--deep);
+      font-size: 1.4rem;
+    }
+    .progress-wrap {
+      background: var(--lavender);
+      border-radius: 999px;
+      height: 12px;
+      overflow: hidden;
+      margin: 10px 0 16px;
+      border: 1.5px solid var(--deep);
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--purple);
+      transition: width 0.28s ease;
+    }
+    .checklist { list-style: none; padding: 0; margin: 0; }
+    .checklist li { margin: 11px 0; }
+    .checklist label { display: flex; gap: 10px; cursor: pointer; font-size: 0.94rem; }
+    .checklist input { accent-color: var(--purple); width: 18px; height: 18px; margin-top: 3px; flex-shrink: 0; }
+
+    /* Multi-Scenario Quiz */
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--purple);
+      margin-bottom: 10px;
+    }
+    .quiz-prompt {
+      background: var(--lavender);
+      border: 1.5px solid var(--deep);
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-weight: 600;
+      color: var(--deep);
+      margin: 0 0 14px;
+    }
+    .quiz-opts { display: flex; flex-direction: column; gap: 9px; }
+    .quiz-opt {
+      text-align: left;
+      background: var(--cream);
+      border: 1.5px solid var(--deep);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.12s;
+    }
+    .quiz-opt:hover { background: var(--lavender); transform: translateX(3px); }
+    .quiz-opt.correct { background: #e8e0f5; border-color: var(--purple); font-weight: 700; }
+    .quiz-opt.wrong { background: #f7ecf1; border-color: #8b3252; }
+    .quiz-feedback {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--purple);
+      min-height: 24px;
+    }
+    .quiz-nav {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 14px;
+    }
+    .quiz-next {
+      background: var(--purple);
+      color: var(--white);
+      border: 2px solid var(--deep);
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: none;
+    }
+
+    /* Videos */
+    .video-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+      margin-top: 20px;
+    }
+    .video-card {
+      background: var(--white);
+      border: 2px solid var(--deep);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 5px 5px 0 rgba(41, 27, 59, 0.08);
+    }
+    .video-card iframe {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+      display: block;
+    }
+    .video-copy { padding: 16px 18px; }
+    .video-copy h3 { margin: 0 0 4px; color: var(--deep); font-size: 1.08rem; }
+    .video-copy p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+    /* References */
+    .references {
+      background: var(--white);
+      border-top: 2px solid var(--line);
+      padding: 52px 20px;
+    }
+    .references ol { max-width: 900px; margin: 0; padding-left: 20px; color: var(--muted); }
+    .references li { margin: 9px 0; font-size: 0.93rem; }
     .references a { color: var(--purple); }
+
+    /* Malala Quote Footer */
     footer {
-      background: #20152e; color: #c9bfd3; padding: 24px;
-      text-align: center; font-size: .85rem;
+      background: var(--deep);
+      color: var(--white);
+      text-align: center;
+      padding: 36px 20px;
     }
-    footer strong { color: var(--white); }
-    @media (max-width: 760px) {
-      .nav { align-items: flex-start; flex-direction: column; }
-      .nav-links { gap: 12px 17px; }
-      .hero-inner, .split-grid { grid-template-columns: 1fr; }
-      .hero-inner { padding-top: 72px; padding-bottom: 75px; gap: 25px; }
-      .hero-art { min-height: 220px; }
-      .speech { max-width: 300px; }
-      main section { padding: 62px 20px; }
-      .cards { grid-template-columns: 1fr; }
-      .video-grid { grid-template-columns: 1fr; }
+    footer blockquote {
+      font-family: "Fredoka", sans-serif;
+      font-size: clamp(1.1rem, 2.2vw, 1.38rem);
+      font-weight: 500;
+      margin: 0 auto;
+      max-width: 780px;
+      color: var(--lavender);
     }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition: none !important; }
+    footer cite {
+      display: block;
+      margin-top: 8px;
+      font-family: "DM Sans", sans-serif;
+      font-style: normal;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.04em;
+    }
+
+    @media (max-width: 960px) {
+      .hero-card, .why-grid, .spotlight, .two-col, .video-grid { grid-template-columns: 1fr; }
+      .topic-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .nav { border-radius: 22px; justify-content: center; text-align: center; }
+      .topic-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
+  <div class="top-banner" aria-label="Campaign slogan">
+    <div class="marquee">
+      <span>Your voice matters. Your safety matters.</span>
+      <span>✦</span>
+      <span>Respect • Support • Speak Up</span>
+      <span>✦</span>
+      <span>#SpeakWithoutFear</span>
+      <span>✦</span>
+      <span>Your voice matters. Your safety matters.</span>
+      <span>✦</span>
+      <span>Respect • Support • Speak Up</span>
+      <span>✦</span>
+      <span>#SpeakWithoutFear</span>
+    </div>
+  </div>
+
+  <!-- Floating Pill Header -->
   <header class="site-header">
     <nav class="nav" aria-label="Main navigation">
-      <a class="brand" href="#home">SPEAK <span>WITHOUT FEAR</span></a>
+      <a class="brand" href="#home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 11l14-5v12L3 13v-2z"></path>
+            <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path>
+          </svg>
+        </span>
+        <span class="brand-text">
+          Speak Without Fear
+          <small>Digital Awareness</small>
+        </span>
+      </a>
       <div class="nav-links">
-        <a href="#issue">The Issue</a>
-        <a href="#impact">Why It Matters</a>
-        <a href="#actions">Take Action</a>
+        <a href="#why-it-matters">Why It Matters</a>
+        <a href="#topics">Topics</a>
+        <a href="#what-can-we-do">What Can We Do?</a>
         <a href="#watch">Watch</a>
         <a href="#references">References</a>
+        <a class="nav-cta" href="#what-can-we-do">Take Action</a>
       </div>
     </nav>
   </header>
 
-  <header class="hero" id="home">
-    <div class="hero-inner">
+  <!-- Hero Section -->
+  <section class="hero-wrap" id="home">
+    <div class="hero-card">
+      <span class="sparkle s1" aria-hidden="true">✦</span>
+      <span class="sparkle s2" aria-hidden="true">✦</span>
       <div>
-        <div class="eyebrow">A digital awareness campaign</div>
-        <h1>Your voice matters.<br><span>Your safety matters.</span></h1>
-        <p>The internet should be a place where everyone can express ideas, share experiences, and participate without being targeted because of their gender.</p>
-        <a class="button" href="#issue">Learn about the issue ↓</a>
+        <h1>Your voice matters.<br />Your safety matters.</h1>
+        <p>
+          Speak Without Fear is a student-friendly digital awareness campaign exploring online gender-based harassment, cyber-trolling, body shaming, and unequal expectations. When people feel targeted because of their gender or identity, they often pull back from sharing ideas. Here, you’ll find clear context, real-world visuals, interactive scenarios, and everyday habits that help build online communities rooted in dignity and respect.
+        </p>
+        <a class="cta-btn" href="#why-it-matters">Why it matters ↓</a>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="speech">
-          <div class="quote">“A safer digital space starts with the way we treat each other.”</div>
-          <small>RESPECT • SUPPORT • SPEAK UP</small>
+
+      <div class="hero-collage">
+        <div class="frame-shot tall">
+          <img src="aaaa.jpg" alt="Crowd marching for gender equality holding an Equality sign" />
+        </div>
+        <div class="frame-shot">
+          <img src="bbb.jpg" alt="Vibrant illustration of queer Filipino creators and visibility" />
+        </div>
+        <div class="frame-shot">
+          <img src="close the gap.jpg" alt="Protesters holding a Close the Gap equality sign" />
         </div>
       </div>
     </div>
-  </header>
+  </section>
 
-  <main>
-    <section id="issue">
-      <div class="wrap">
-        <div class="section-kicker">01 / Understand the issue</div>
-        <h2>Gender-based harm can happen online, too.</h2>
-        <p class="lead">Digital spaces can connect people, but they can also reproduce discrimination and unequal expectations. Harmful behavior should not be dismissed as ordinary internet culture.</p>
-        <div class="cards">
-          <article class="card">
-            <div class="icon" aria-hidden="true">01</div>
-            <h3>Cyber-trolling</h3>
-            <p>Targeted comments, insults, and intimidation can discourage people from sharing their views or joining online conversations.</p>
-          </article>
-          <article class="card">
-            <div class="icon" aria-hidden="true">02</div>
-            <h3>Body shaming</h3>
-            <p>Comments about someone's appearance can reinforce narrow beauty standards and make online spaces feel less welcoming.</p>
-          </article>
-          <article class="card">
-            <div class="icon" aria-hidden="true">03</div>
-            <h3>Gender bias in technology</h3>
-            <p>Digital tools and AI systems can reflect existing social biases, making fairness and inclusivity important in their design.</p>
-          </article>
-        </div>
+  <!-- Why It Matters Section -->
+  <section class="why-section" id="why-it-matters">
+    <div class="wrap why-grid">
+      <div class="quote-box">
+        “Being told to stay silent does not solve online abuse.”
+        <small>Speak Without Fear · Lumsden &amp; Morgan, 2017</small>
       </div>
-    </section>
+      <div>
+        <span class="kicker">Why It Matters</span>
+        <h2>Online abuse silences real people.</h2>
+        <p>
+          Harassment in comment sections, DMs, and group chats is closely tied to the silencing of women and marginalized groups. As Lumsden and Morgan (2017) explain, gendered trolling works as a form of symbolic violence that pushes people out of public conversations and limits who gets heard.
+        </p>
+        <p>
+          Because digital spaces shape friendships, schoolwork, and culture every day, fairness and safety online matter just as much as they do offline.
+        </p>
+      </div>
+    </div>
+  </section>
 
-    <section class="split" id="impact">
-      <div class="wrap split-grid">
-        <div class="quote-panel">
-          “Being told to stay silent does not solve online abuse.”
-          <span>Speak Without Fear campaign message</span>
-        </div>
+  <!-- Explore 6 Key Themes -->
+  <section class="band" id="topics">
+    <div class="wrap">
+      <div class="band-header">
+        <h2>Explore Key Themes</h2>
+        <span>Click any card to read the full story in the spotlight below</span>
+      </div>
+
+      <div class="topic-grid">
+        <button class="topic-card active" type="button" data-idx="0">
+          <div class="topic-thumb"><img src="cyber.jpeg" alt="Collage illustrating cyber-trolling and pointing computer monitors" /></div>
+          <div class="topic-body">
+            <h3>Cyber-Trolling &amp; Silencing</h3>
+            <p>Targeted harassment pushes women and marginalized voices out of public conversations.</p>
+            <span class="cite-chip">Lumsden &amp; Morgan, 2017</span>
+          </div>
+        </button>
+
+        <button class="topic-card" type="button" data-idx="1">
+          <div class="topic-thumb"><img src="bbb.jpg" alt="Vibrant illustration of queer Filipino creators and visibility" /></div>
+          <div class="topic-body">
+            <h3>Queer Filipino Visibility</h3>
+            <p>Online self-expression helps creators challenge rigid labels and claim space.</p>
+            <span class="cite-chip">Cabbuag &amp; Benitez, 2022</span>
+          </div>
+        </button>
+
+        <button class="topic-card" type="button" data-idx="2">
+          <div class="topic-thumb"><img src="aaa.jpeg" alt="Historical protest against beauty pageants and body objectification" /></div>
+          <div class="topic-body">
+            <h3>Beauty Standards &amp; Media</h3>
+            <p>How images of men and women shape expectations—and how body shaming enforces them.</p>
+            <span class="cite-chip">Wood, 2019</span>
+          </div>
+        </button>
+
+        <button class="topic-card" type="button" data-idx="3">
+          <div class="topic-thumb"><img src="womens-march-cutout.jpg" alt="Feminist cutout sign held up during a march" /></div>
+          <div class="topic-body">
+            <h3>Platform Rules &amp; Norms</h3>
+            <p>Every social app has its own unspoken rules for how we present ourselves and speak.</p>
+            <span class="cite-chip">Jalagat &amp; Yapo, 2021</span>
+          </div>
+        </button>
+
+        <button class="topic-card" type="button" data-idx="4">
+          <div class="topic-thumb"><img src="close the gap.jpg" alt="Crowd holding a Close the Gap equality sign" /></div>
+          <div class="topic-body">
+            <h3>Closing the Digital Gap</h3>
+            <p>Existing social inequalities can become embedded in the AI tools we build.</p>
+            <span class="cite-chip">Wajcman &amp; Young, 2023</span>
+          </div>
+        </button>
+
+        <button class="topic-card" type="button" data-idx="5">
+          <div class="topic-thumb"><img src="aaaa.jpg" alt="Crowd marching for gender equality holding an Equality sign" /></div>
+          <div class="topic-body">
+            <h3>Invisible Moderation Work</h3>
+            <p>Safe communities rely on people creating, sharing, and moderating behind the scenes.</p>
+            <span class="cite-chip">Jarrett, 2016</span>
+          </div>
+        </button>
+      </div>
+
+      <div class="spotlight" id="spotlight" aria-live="polite">
+        <img id="spotImg" src="cyber.jpeg" alt="Collage illustrating cyber-trolling and pointing computer monitors" />
         <div>
-          <div class="section-kicker">02 / Why it matters</div>
-          <h2>Behind every screen is a real person.</h2>
-          <p class="lead">Online harassment can affect how comfortable people feel expressing themselves and participating in digital communities. Lumsden and Morgan (2017) discuss cyber-trolling as a form of gendered symbolic violence that can silence women in online spaces.</p>
-          <p class="lead">The digital world is part of everyday life. Respect and safety online matter just as they do offline.</p>
+          <span class="cite-chip" id="spotCite">Lumsden &amp; Morgan (2017)</span>
+          <h3 id="spotTitle">Cyber-Trolling &amp; Symbolic Violence</h3>
+          <p id="spotBody">
+            Gendered trolling, sexist remarks, and coordinated pile-ons are often brushed off as “just jokes” or normal internet culture. Lumsden and Morgan (2017) explain that this kind of abuse actually works as symbolic violence: it intimidates women and marginalized groups, shifts blame onto victims, and gradually silences them from participating in everyday online discussions.
+          </p>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section id="actions">
-      <div class="wrap">
-        <div class="section-kicker">03 / Make a difference</div>
-        <h2>Small actions can help build safer spaces.</h2>
-        <p class="lead">Everyone has a role in shaping online communities. Start with the way you post, respond, and support others.</p>
-        <ul class="action-list">
-          <li><span class="check">✓</span><span><strong>Think before posting.</strong> Consider how your words may affect another person.</span></li>
-          <li><span class="check">✓</span><span><strong>Do not encourage abuse.</strong> Avoid sharing, liking, or amplifying harmful comments.</span></li>
-          <li><span class="check">✓</span><span><strong>Support people who experience harassment.</strong> Listen and offer support instead of blaming or silencing them.</span></li>
-          <li><span class="check">✓</span><span><strong>Use reporting tools.</strong> Report abusive content through the platform's available safety features.</span></li>
-          <li><span class="check">✓</span><span><strong>Promote respectful conversations.</strong> Challenge discriminatory ideas without targeting or humiliating others.</span></li>
-        </ul>
+  <!-- What Can We Do? Section -->
+  <section class="section-pad" id="what-can-we-do">
+    <div class="wrap">
+      <div class="section-heading-row">
+        <span class="kicker">Take Action</span>
+        <h2>What Can We Do?</h2>
+        <p>Practical habits—thinking before posting, refusing abuse, backing up targeted peers, reporting harm, and encouraging respectful discussion—help shift online spaces for the better.</p>
       </div>
-    </section>
 
-    <section class="videos" id="watch">
-      <div class="wrap">
-        <div class="section-kicker">04 / Explore further</div>
-        <h2>Watch, reflect, and learn.</h2>
-        <p class="lead">These talks connect the campaign's message to wider discussions about digital beauty standards and gender equality in technology.</p>
-        <div class="video-grid">
-          <article class="video-card">
-            <iframe src="https://www.youtube-nocookie.com/embed/Cr6kzbIwxdU" title="TED Talk about digital culture and beauty standards" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-            <div class="video-copy">
-              <h3>Digital culture and beauty standards</h3>
-              <p>Consider how filters and online culture can shape expectations about faces and bodies.</p>
-            </div>
-          </article>
-          <article class="video-card">
-            <iframe src="https://www.youtube-nocookie.com/embed/MmYXrG_tvQw?start=245" title="TEDx talk about feminist AI and gender equality" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-            <div class="video-copy">
-              <h3>Feminist AI and gender equality</h3>
-              <p>Reflect on how technology can reproduce bias and how inclusive approaches can help address it.</p>
-            </div>
-          </article>
+      <div class="two-col">
+        <div class="panel">
+          <h3>Your Digital Respect Pledge</h3>
+          <span id="pledgeCount" style="font-size: 0.88rem; font-weight: 700; color: var(--purple);">0 of 5 completed</span>
+          <div class="progress-wrap"><div class="progress-bar" id="pledgeBar"></div></div>
+          <ul class="checklist">
+            <li><label><input type="checkbox" class="pledge-check" /> <span><strong>Think before you post.</strong> Pause and consider how your words, jokes, or comments affect the real person reading them.</span></label></li>
+            <li><label><input type="checkbox" class="pledge-check" /> <span><strong>Don’t post abusive content.</strong> Refuse to join in on sexist comments, body shaming, or targeted trolling.</span></label></li>
+            <li><label><input type="checkbox" class="pledge-check" /> <span><strong>Stand by targeted people.</strong> Leave supportive replies and listen instead of blaming or telling them to stay quiet.</span></label></li>
+            <li><label><input type="checkbox" class="pledge-check" /> <span><strong>Report harmful behavior.</strong> Use platform reporting, muting, and safety tools whenever harassment crosses the line.</span></label></li>
+            <li><label><input type="checkbox" class="pledge-check" /> <span><strong>Encourage respectful discussion.</strong> Challenge unfair stereotypes calmly so others feel safe joining the conversation.</span></label></li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <h3>Scenario Check</h3>
+          <div class="quiz-meta">
+            <span id="quizCounter">Scenario 1 of 3</span>
+            <span id="quizScore">Score: 0 / 3</span>
+          </div>
+          <p class="quiz-prompt" id="quizPrompt"></p>
+          <div class="quiz-opts" id="quizOpts"></div>
+          <div class="quiz-feedback" id="quizFeedback" aria-live="polite"></div>
+          <div class="quiz-nav">
+            <button class="quiz-next" id="quizNext" type="button">Next Scenario →</button>
+          </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="closing">
-      <div class="wrap">
-        <div class="section-kicker">The message</div>
-        <h2>Speak up.<br>Stand together.</h2>
-        <p>A more inclusive digital community begins when we refuse to normalize harassment and choose respect, support, and accountability instead.</p>
-        <div class="hashtag">#SpeakWithoutFear</div>
+  <!-- Watch & Reflect -->
+  <section class="band" id="watch">
+    <div class="wrap">
+      <div class="band-header">
+        <h2>Watch &amp; Reflect</h2>
+        <span>Video talks on beauty standards and feminist AI</span>
       </div>
-    </section>
+      <div class="video-grid">
+        <article class="video-card">
+          <iframe src="https://www.youtube-nocookie.com/embed/Cr6kzbIwxdU" title="TED Talk about digital culture and beauty standards" loading="lazy" allowfullscreen></iframe>
+          <div class="video-copy">
+            <h3>Digital culture and beauty standards</h3>
+            <p>Explore how filters, feeds, and editing culture shape unrealistic expectations about faces and bodies online.</p>
+          </div>
+        </article>
+        <article class="video-card">
+          <iframe src="https://www.youtube-nocookie.com/embed/MmYXrG_tvQw?start=245" title="TEDx talk about feminist AI and gender equality" loading="lazy" allowfullscreen></iframe>
+          <div class="video-copy">
+            <h3>Feminist AI and gender equality</h3>
+            <p>See how everyday inequalities can end up embedded in algorithms and why inclusive design matters.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
 
-    <section class="references" id="references">
-      <div class="wrap">
-        <div class="section-kicker">Learn more</div>
+  <!-- References -->
+  <section class="references" id="references">
+    <div class="wrap">
+      <div class="band-header">
         <h2>References</h2>
-        <ol>
-          <li>Lumsden, K., &amp; Morgan, H. M. (2017). Media framing of trolling and online abuse: Silencing strategies, symbolic violence and victim blaming. <em>Feminist Media Studies, 18</em>(2).</li>
-          <li><a href="https://www.youtube.com/watch?v=Cr6kzbIwxdU" target="_blank" rel="noopener noreferrer">TED video: Digital culture and beauty standards</a>.</li>
-          <li><a href="https://www.youtube.com/watch?v=MmYXrG_tvQw&amp;t=245s" target="_blank" rel="noopener noreferrer">TEDx Talks video: Feminist AI and gender equality</a>.</li>
-        </ol>
-        <p class="lead">The video entries are linked directly because their full creator and publication details should be confirmed from the YouTube pages before using them in a formal APA 7 reference list.</p>
       </div>
-    </section>
-  </main>
+      <ol>
+        <li>Cabbuag, S., &amp; Benitez, K. (2022). Queer Filipino influencers and online visibility.</li>
+        <li>Jalagat, R., &amp; Yapo, M. (2021). Platform rules, self-presentation, and online communication.</li>
+        <li>Jarrett, K. (2016). Invisible labor in producing, sharing, and moderating online spaces.</li>
+        <li>Lumsden, K., &amp; Morgan, H. M. (2017). Media framing of trolling and online abuse: Silencing strategies, symbolic violence and victim blaming. <em>Feminist Media Studies, 18</em>(2).</li>
+        <li>Wajcman, J., &amp; Young, E. (2023). Gender bias and embedded inequalities in AI and digital systems.</li>
+        <li>Wood, J. T. (2019). Media representations, gender norms, and social media.</li>
+        <li><a href="https://www.youtube.com/watch?v=Cr6kzbIwxdU" target="_blank" rel="noopener noreferrer">TED video: Digital culture and beauty standards</a>.</li>
+        <li><a href="https://www.youtube.com/watch?v=MmYXrG_tvQw&amp;t=245s" target="_blank" rel="noopener noreferrer">TEDx Talks video: Feminist AI and gender equality</a>.</li>
+      </ol>
+    </div>
+  </section>
 
   <footer>
-    <strong>SPEAK WITHOUT FEAR</strong> · A student awareness project promoting respectful and inclusive digital spaces.
+    <blockquote>
+      “We cannot all succeed when half of us are held back.”
+      <cite>— Malala Yousafzai</cite>
+    </blockquote>
   </footer>
+
+  <script>
+    // Spotlight Topic Cards
+    const cardsData = [
+      {
+        img: "cyber.jpeg",
+        alt: "Collage illustrating cyber-trolling and pointing computer monitors",
+        cite: "Lumsden & Morgan (2017)",
+        title: "Cyber-Trolling & Symbolic Violence",
+        body: "Gendered trolling, sexist remarks, and coordinated pile-ons are often brushed off as “just jokes” or normal internet culture. Lumsden and Morgan (2017) explain that this kind of abuse actually works as symbolic violence: it intimidates women and marginalized groups, shifts blame onto victims, and gradually silences them from participating in everyday online discussions."
+      },
+      {
+        img: "bbb.jpg",
+        alt: "Vibrant illustration of queer Filipino creators and visibility",
+        cite: "Cabbuag & Benitez (2022)",
+        title: "Queer Filipino Visibility & Agency",
+        body: "Online spaces aren’t only sites of harm—they can also be places of empowerment. Cabbuag and Benitez (2022) show how queer Filipino influencers use everyday visibility to express their authentic identities, build supportive communities, and actively challenge the rigid gender labels placed on them."
+      },
+      {
+        img: "aaa.jpeg",
+        alt: "Historical protest against beauty pageants and body objectification",
+        cite: "Wood (2019)",
+        title: "Beauty Standards & Media Representation",
+        body: "Long before social media, protests pushed back against narrow ideals judging women purely on appearance. Wood (2019) highlights how the images of women and men presented in media still shape our everyday ideas about gender—and how social media gives users the power to either reinforce those stereotypes or call them out."
+      },
+      {
+        img: "womens-march-cutout.jpg",
+        alt: "Feminist cutout sign held up during a march",
+        cite: "Jalagat & Yapo (2021)",
+        title: "Platform Rules & Everyday Communication",
+        body: "Every social media platform comes with its own set of explicit guidelines and unspoken social norms around how you present yourself and interact with others (Jalagat & Yapo, 2021). Knowing how those rules work helps students communicate more thoughtfully and use safety tools effectively."
+      },
+      {
+        img: "close the gap.jpg",
+        alt: "Crowd holding a Close the Gap equality sign",
+        cite: "Wajcman & Young (2023)",
+        title: "Gender Bias in AI & Closing the Gap",
+        body: "Technology isn’t automatically neutral. Drawing on Wajcman and Young (2023), existing social and gender inequalities can become embedded in the AI systems, algorithms, and digital tools we create. Designing fairer platforms means questioning bias both in our comment sections and in the code behind the screen."
+      },
+      {
+        img: "aaaa.jpg",
+        alt: "Crowd marching for gender equality holding an Equality sign",
+        cite: "Jarrett (2016)",
+        title: "Invisible Online Work & Community Care",
+        body: "Healthy digital communities don’t run by themselves. Jarrett (2016) points out that online spaces are actively built and maintained by the people who produce, share, and moderate content—even when that care work stays largely invisible. Stepping in respectfully helps share that responsibility."
+      }
+    ];
+
+    const topicCards = document.querySelectorAll(".topic-card");
+    const spotImg = document.getElementById("spotImg");
+    const spotCite = document.getElementById("spotCite");
+    const spotTitle = document.getElementById("spotTitle");
+    const spotBody = document.getElementById("spotBody");
+
+    topicCards.forEach(card => {
+      card.addEventListener("click", () => {
+        topicCards.forEach(c => c.classList.remove("active"));
+        card.classList.add("active");
+        const d = cardsData[Number(card.dataset.idx)];
+        spotImg.src = d.img;
+        spotImg.alt = d.alt;
+        spotCite.textContent = d.cite;
+        spotTitle.textContent = d.title;
+        spotBody.textContent = d.body;
+      });
+    });
+
+    // Pledge Progress Bar
+    const checks = document.querySelectorAll(".pledge-check");
+    const pledgeBar = document.getElementById("pledgeBar");
+    const pledgeCount = document.getElementById("pledgeCount");
+    checks.forEach(chk => {
+      chk.addEventListener("change", () => {
+        const done = document.querySelectorAll(".pledge-check:checked").length;
+        const total = checks.length;
+        pledgeBar.style.width = `${(done / total) * 100}%`;
+        pledgeCount.textContent = `${done} of ${total} completed${done === total ? " — Thank you for standing up!" : ""}`;
+      });
+    });
+
+    // Multi-Scenario Interactive Quiz
+    const scenarios = [
+      {
+        prompt: "1. A classmate shares an opinion on a group thread and gets flooded with body-shaming replies mocking their looks. What helps most?",
+        options: [
+          { text: "Tell them privately to log off and delete the post so it stops.", correct: false },
+          { text: "Report the abusive comments, support their actual idea, and avoid amplifying trolls.", correct: true },
+          { text: "Reply to the trolls with insults about their own appearance.", correct: false }
+        ],
+        win: "Spot on! Supporting the target, reporting abuse, and refusing to amplify trolls helps keep conversations open and safe.",
+        lose: "Not quite—telling someone to stay silent or trading insults doesn’t stop online harassment. Try supporting and reporting instead."
+      },
+      {
+        prompt: "2. A queer content creator posts a proud video about their identity, and someone comments sexist or rigid gender stereotypes under it.",
+        options: [
+          { text: "Leave a positive comment affirming their voice and report hate speech if it crosses the line.", correct: true },
+          { text: "Share a screenshot mocking the creator just to start drama.", correct: false },
+          { text: "Ignore all hate speech permanently because online visibility doesn't matter.", correct: false }
+        ],
+        win: "Exactly! Positive visibility and community support help challenge rigid labels and push back against silencing.",
+        lose: "Remember, online visibility matters—backing up creators and reporting harmful abuse helps build safer spaces."
+      },
+      {
+        prompt: "3. Your class notices a new AI tool or image generator consistently depicts women and men in narrow, stereotypical roles.",
+        options: [
+          { text: "Assume software is always neutral and never question its results.", correct: false },
+          { text: "Flag the biased output, discuss why training data reflects social inequalities, and push for fairer tools.", correct: true },
+          { text: "Use the stereotypes anyway since it’s easier than editing the prompt.", correct: false }
+        ],
+        win: "Great catch! Inequalities can get baked into digital systems—questioning and reporting bias helps close the gap.",
+        lose: "Tech isn't automatically neutral (Wajcman & Young, 2023). Calling out biased outputs helps make digital tools more inclusive."
+      }
+    ];
+
+    let currentQ = 0;
+    let score = 0;
+    let answered = false;
+
+    const quizCounter = document.getElementById("quizCounter");
+    const quizScore = document.getElementById("quizScore");
+    const quizPrompt = document.getElementById("quizPrompt");
+    const quizOpts = document.getElementById("quizOpts");
+    const quizFeedback = document.getElementById("quizFeedback");
+    const quizNext = document.getElementById("quizNext");
+
+    function renderScenario() {
+      const q = scenarios[currentQ];
+      answered = false;
+      quizCounter.textContent = `Scenario ${currentQ + 1} of ${scenarios.length}`;
+      quizScore.textContent = `Score: ${score} / ${scenarios.length}`;
+      quizPrompt.textContent = q.prompt;
+      quizFeedback.textContent = "";
+      quizNext.style.display = "none";
+      quizOpts.innerHTML = "";
+
+      q.options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "quiz-opt";
+        btn.textContent = opt.text;
+        btn.addEventListener("click", () => {
+          if (answered) return;
+          answered = true;
+          if (opt.correct) {
+            score++;
+            btn.classList.add("correct");
+            quizFeedback.textContent = q.win;
+            quizFeedback.style.color = "#4b2b7a";
+          } else {
+            btn.classList.add("wrong");
+            quizFeedback.textContent = q.lose;
+            quizFeedback.style.color = "#8b3252";
+          }
+          quizScore.textContent = `Score: ${score} / ${scenarios.length}`;
+          quizNext.style.display = "inline-block";
+          quizNext.textContent = currentQ < scenarios.length - 1 ? "Next Scenario →" : "Restart Quiz ↻";
+        });
+        quizOpts.appendChild(btn);
+      });
+    }
+
+    quizNext.addEventListener("click", () => {
+      if (currentQ < scenarios.length - 1) {
+        currentQ++;
+      } else {
+        currentQ = 0;
+        score = 0;
+      }
+      renderScenario();
+    });
+
+    renderScenario();
+  </script>
 </body>
 </html>
